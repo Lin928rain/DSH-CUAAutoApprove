@@ -1,14 +1,26 @@
-# DSH 电脑操作自动授权 1.0.1
+# DSH 电脑操作自动授权 1.1.0
 
 **兼容范围** 从 DSH `0.3.0-rc.2` 起，支持同一 0.3.x 系列的后续 RC、正式版和补丁版。当前验证版本为 `0.3.0-rc.4`。未来版本可能改变接口，请参考 [每日兼容性检查](https://github.com/Lin928rain/DSH-CUAAutoApprove/actions/workflows/dsh-compatibility.yml)。0.4.0 及其预发布版需要重新验证。
 
 适用于 DeepSeek Harness 0.3.x 原生 Computer Use。与 MultipleConnect 独立安装，使用同一个 Profile 即可。每次匹配时只选择“本会话允许”，无需逐个应用确认。不会替你选择“始终允许”。
 
+## 插件市场与更新
+
+在「插件 → 实验性插件」开启「自定义插件索引」，从「发现 → 添加索引源」添加以下地址，三个插件共用一次配置。
+
+```text
+https://raw.githubusercontent.com/Lin928rain/DSH-PluginMarket/main/index.json
+```
+
+推荐从「发现」安装固定提交的版本。进入「设置 → 电脑操作自动授权」点击「检查更新」，有兼容新版时核对版本与提交，点击确认后由 DSH 官方插件管理器安装。更新可能中断当前会话，按提示重启。也可直接在「发现」刷新和更新。
+
+本地 tgz、目录及未固定完整提交的 Git 安装需要迁移一次。请先备份 Profile 和数据，确认市场可用后再卸载旧包，从市场重装并核对设置。详见[迁移说明](https://github.com/Lin928rain/DSH-PluginMarket#从旧安装迁移)。
+
 ## 安装
 
-下载 dsh-cua-auto-approve-1.0.1.tgz。桌面版在插件管理页使用本地包安装。Web 版可在安装包所在目录运行以下命令。
+下载 dsh-cua-auto-approve-1.1.0.tgz。桌面版在插件管理页使用本地包安装。Web 版可在安装包所在目录运行以下命令。
 
-    dsh plugin --profile web add ./dsh-cua-auto-approve-1.0.1.tgz
+    dsh plugin --profile web add ./dsh-cua-auto-approve-1.1.0.tgz
 
 重启对应的 DSH，打开「设置 → 电脑操作自动授权」。若已有待审批请求，请先处理旧请求，再发起新任务。
 

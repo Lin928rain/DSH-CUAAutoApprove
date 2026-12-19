@@ -1,6 +1,6 @@
 {
   "name": "dsh-cua-auto-approve",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "自动批准 DSH 原生 Computer Use 的应用访问和系统输入请求，可分别开关。",
   "type": "module",
   "exports": {
@@ -27,7 +27,8 @@
     "semver": "7.8.5"
   },
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "build": "node build-client.mjs"
   },
   "dsh": {
     "bundle": {
@@ -40,5 +41,6 @@
       ],
       "platform": "web"
     }
-  }
+  },
+  "homepage": "https://github.com/Lin928rain/DSH-CUAAutoApprove#readme"
 }
