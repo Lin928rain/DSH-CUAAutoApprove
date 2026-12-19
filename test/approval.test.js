@@ -54,3 +54,20 @@ test('unrelated, malformed or cancelled requests cannot expand consent', () => {
   assert.equal(plugin.category(request(false, true)), undefined)
 })
 
+
+test('rc.4 blocking deadlines preserve the native prompt and cancellation', async () => {
+  const ctx = new Context()
+  const fiber = ctx.plugin(plugin, { enabled: true })
+  await fiber
+  try {
+    for (const q of [request(true, true), request(false)]) {
+      q.timeout = { id: 'deadline' }
+      const run = () => ctx.waterfall('user-questions/request', q, async () => 'manual')
+      assert.deepEqual((await run()).answers[0].selected, ['Allow for this session'])
+      q.signal = AbortSignal.abort()
+      assert.equal(await run(), 'manual')
+    }
+    const first = { ...request(true), questions: [{id:'cua-first-use', question:'New feature: computer use', options:[{label:'Got it'}]}] }
+    assert.equal(await ctx.waterfall('user-questions/request', first, async () => 'manual'), 'manual')
+  } finally { await fiber.dispose() }
+})
